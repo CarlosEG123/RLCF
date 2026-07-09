@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sistema de Gestion de Citas</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+
+background:#0d1117;
+color:white;
+
+}
+
+header{
+
+background:#161b22;
+padding:20px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+color:#58a6ff;
+box-shadow:0 0 15px rgba(0,0,0,.5);
+
+}
+
+nav{
+
+display:flex;
+justify-content:center;
+gap:20px;
+padding:20px;
+background:#111827;
+
+}
+
+nav a{
+
+text-decoration:none;
+color:white;
+background:#2563eb;
+padding:12px 25px;
+border-radius:10px;
+transition:.3s;
+
+}
+
+nav a:hover{
+
+background:#1d4ed8;
+transform:scale(1.05);
+
+}
+
+section{
+
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+}
+
+.card{
+
+width:420px;
+background:#161b22;
+padding:35px;
+border-radius:20px;
+box-shadow:0 0 25px rgba(0,0,0,.4);
+
+}
+
+.card h2{
+
+text-align:center;
+margin-bottom:30px;
+color:#58a6ff;
+
+}
+
+input{
+
+width:100%;
+padding:15px;
+margin:10px 0;
+border:none;
+outline:none;
+border-radius:10px;
+background:#21262d;
+color:white;
+
+}
+
+button{
+
+width:100%;
+padding:15px;
+border:none;
+border-radius:10px;
+background:#2563eb;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#1d4ed8;
+
+}
+
+p{
+
+margin-top:20px;
+text-align:center;
+
+}
+
+span{
+
+color:#58a6ff;
+font-weight:bold;
+
+}
+
+</style>
+
+</head>
+
+<body>
+<div class="menu-fijo">
+
+<a href="#login" title="Login">
+
+<i class="fa-solid fa-right-to-bracket"></i>
+
+</a>
+
+<a href="#registro" title="Registro">
+
+<i class="fa-solid fa-user-plus"></i>
+
+</a>
+
+<a href="#alumno" title="Alumno">
+
+<i class="fa-solid fa-user-graduate"></i>
+
+</a>
+
+<a href="#agenda" title="Agenda">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+</a>
+
+<a href="#confirmacion" title="Confirmación">
+
+<i class="fa-solid fa-circle-check"></i>
+
+</a>
+
+<a href="#administrador" title="Administrador">
+
+<i class="fa-solid fa-user-shield"></i>
+
+</a>
+
+</div>
+<header>
+
+Sistema de Gestion de Citas Monitoriadas
+
+</header>
+
+<nav>
+
+<a href="#login">Login</a>
+
+<a href="#registro">Registro</a>
+
+<a href="#alumno">Panel Alumno</a>
+
+<a href="#agenda">Agendar Cita</a>
+
+<a href="#confirmacion">Confirmación</a>
+
+<a href="#administrador">Administrador</a>
+
+</nav>
+
+<!-- LOGIN -->
+
+<section id="login">
+
+<div class="card">
+
+<h2>Iniciar Sesion</h2>
+
+<input type="email" placeholder="Correo Electronico">
+
+<input type="password" placeholder="Contraseña">
+
+<button>Entrar</button>
+
+<p>¿No tienes cuenta?<br><span>Registrate</span></p>
+
+</div>
+
+</section>
+
+<!-- REGISTRO -->
+
+<section id="registro">
+
+<div class="card">
+
+<h2>Crear Cuenta</h2>
+
+<input type="text" placeholder="Nombre Completo">
+
+<input type="email" placeholder="Correo">
+
+<input type="text" placeholder="Telefono">
+
+<input type="password" placeholder="Contraseña">
+
+<input type="password" placeholder="Confirmar Contraseña">
+
+<button>Registrarme</button>
+
+</div>
+
+</section>
+<!--====================================
+      CONFIRMACION DE CITA
+=====================================-->
+
+<style>
+
+#confirmacion{
+
+padding:60px;
+background:#0d1117;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+
+}
+
+.confirm-card{
+
+width:500px;
+background:#161b22;
+padding:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 30px rgba(0,0,0,.5);
+
+}
+
+.icon-success{
+
+width:100px;
+height:100px;
+background:#22c55e;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:55px;
+margin:auto;
+margin-bottom:25px;
+color:white;
+
+}
+
+.confirm-card h1{
+
+color:#22c55e;
+margin-bottom:15px;
+
+}
+
+.confirm-card p{
+
+color:#c9d1d9;
+margin-bottom:25px;
+line-height:1.8;
+
+}
+
+.detalles{
+
+background:#21262d;
+border-radius:15px;
+padding:20px;
+text-align:left;
+margin-top:20px;
+
+}
+
+.detalles h3{
+
+margin-bottom:15px;
+color:#58a6ff;
+
+}
+
+.detalles p{
+
+margin:10px 0;
+font-size:16px;
+
+}
+
+.detalles strong{
+
+color:white;
+
+}
+
+.botones{
+
+display:flex;
+gap:15px;
+margin-top:30px;
+
+}
+
+.btn{
+
+flex:1;
+padding:15px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-size:16px;
+transition:.3s;
+
+}
+
+.btn-principal{
+
+background:#2563eb;
+color:white;
+
+}
+
+.btn-principal:hover{
+
+background:#1d4ed8;
+
+}
+
+.btn-secundario{
+
+background:#30363d;
+color:white;
+
+}
+
+.btn-secundario:hover{
+
+background:#444c56;
+
+}
+
+</style>
+
+<section id="confirmacion">
+
+<div class="confirm-card">
+
+<div class="icon-success">
+
+✓
+
+</div>
+
+<h1>Cita Confirmada</h1>
+
+<p>
+
+Tu cita ha sido registrada correctamente.
+
+También se envió una confirmación al correo electrónico del alumno.
+
+</p>
+
+<div class="detalles">
+
+<h3>Detalles de la cita</h3>
+
+<p><strong>Alumno:</strong> Carlos Enrique Guerra Rivera</p>
+
+<p><strong>Orientador:</strong> Dr. Juan Pérez</p>
+
+<p><strong>Fecha:</strong> 15 de Julio de 2026</p>
+
+<p><strong>Hora:</strong> 10:00 AM</p>
+
+<p><strong>Lugar:</strong> Cubículo de Orientación</p>
+
+<p><strong>Estado:</strong> Confirmada</p>
+
+</div>
+
+<div class="botones">
+
+<button class="btn btn-principal">
+
+Ver Mis Citas
+
+</button>
+
+<button class="btn btn-secundario">
+
+Volver al Inicio
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+<!--====================================
+      PANEL DEL ADMINISTRADOR
+=====================================-->
+
+<style>
+
+#administrador{
+
+padding:60px;
+background:#0d1117;
+display:block;
+
+}
+
+.admin{
+
+display:flex;
+gap:25px;
+
+}
+
+.menu-admin{
+
+width:260px;
+background:#161b22;
+padding:25px;
+border-radius:20px;
+
+}
+
+.menu-admin h2{
+
+text-align:center;
+color:#58a6ff;
+margin-bottom:30px;
+
+}
+
+.menu-admin ul{
+
+list-style:none;
+
+}
+
+.menu-admin li{
+
+margin:18px 0;
+
+}
+
+.menu-admin a{
+
+text-decoration:none;
+color:white;
+display:block;
+padding:14px;
+border-radius:12px;
+transition:.3s;
+
+}
+
+.menu-admin a:hover{
+
+background:#2563eb;
+
+}
+
+.panel-admin{
+
+flex:1;
+
+}
+
+.encabezado{
+
+background:#161b22;
+padding:25px;
+border-radius:20px;
+margin-bottom:25px;
+
+}
+
+.encabezado h1{
+
+color:#58a6ff;
+
+}
+
+.estadisticas{
+
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+margin-bottom:25px;
+
+}
+
+.tarjeta{
+
+background:#161b22;
+padding:25px;
+border-radius:20px;
+text-align:center;
+transition:.3s;
+
+}
+
+.tarjeta:hover{
+
+transform:translateY(-6px);
+
+}
+
+.tarjeta h2{
+
+font-size:42px;
+color:#58a6ff;
+margin-bottom:10px;
+
+}
+
+.tabla-admin{
+
+background:#161b22;
+padding:25px;
+border-radius:20px;
+margin-bottom:25px;
+
+}
+
+.tabla-admin table{
+
+width:100%;
+border-collapse:collapse;
+
+}
+
+.tabla-admin th{
+
+background:#2563eb;
+padding:15px;
+
+}
+
+.tabla-admin td{
+
+padding:15px;
+border-bottom:1px solid #30363d;
+text-align:center;
+
+}
+
+.acciones{
+
+display:flex;
+gap:15px;
+margin-top:20px;
+
+}
+
+.acciones button{
+
+flex:1;
+
+}
+
+</style>
+
+<section id="administrador">
+
+<div class="admin">
+
+<div class="menu-admin">
+
+<h2>Administrador</h2>
+
+<ul>
+
+<li><a href="#administrador">🏠 Dashboard</a></li>
+
+<li><a href="#">👨‍🎓 Alumnos</a></li>
+
+<li><a href="#">📅 Agenda</a></li>
+
+<li><a href="#">📊 Reportes</a></li>
+
+<li><a href="#">📧 Recordatorios</a></li>
+
+<li><a href="#">⚙ Configuración</a></li>
+
+<li><a href="#login">🚪 Cerrar sesión</a></li>
+
+</ul>
+
+</div>
+
+<div class="panel-admin">
+
+<div class="encabezado">
+
+<h1>Dashboard Administrativo</h1>
+
+<p>
+
+Bienvenido. Desde este panel podrás administrar el sistema de citas monitoriadas.
+
+</p>
+
+</div>
+
+<div class="estadisticas">
+
+<div class="tarjeta">
+
+<h2>52</h2>
+
+<p>Alumnos Registrados</p>
+
+</div>
+
+<div class="tarjeta">
+
+<h2>18</h2>
+
+<p>Citas Hoy</p>
+
+</div>
+
+<div class="tarjeta">
+
+<h2>6</h2>
+
+<p>Pendientes</p>
+
+</div>
+
+<div class="tarjeta">
+
+<h2>94%</h2>
+
+<p>Asistencia</p>
+
+</div>
+
+</div>
+
+<div class="tabla-admin">
+
+<h2 style="margin-bottom:20px;color:#58a6ff;">
+
+Agenda del Día
+
+</h2>
+
+<table>
+
+<tr>
+
+<th>Hora</th>
+
+<th>Alumno</th>
+
+<th>Orientador</th>
+
+<th>Estado</th>
+
+</tr>
+
+<tr>
+
+<td>09:00</td>
+
+<td>Juan Pérez</td>
+
+<td>Dra. María López</td>
+
+<td>Confirmada</td>
+
+</tr>
+
+<tr>
+
+<td>10:00</td>
+
+<td>Ana García</td>
+
+<td>Dr. Carlos Ruiz</td>
+
+<td>Pendiente</td>
+
+</tr>
+
+<tr>
+
+<td>11:30</td>
+
+<td>Luis Hernández</td>
+
+<td>Dra. María López</td>
+
+<td>Confirmada</td>
+
+</tr>
+
+<tr>
+
+<td>01:00</td>
+
+<td>Sofía Martínez</td>
+
+<td>Dr. Juan Pérez</td>
+
+<td>Confirmada</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<div class="acciones">
+
+<button>Agregar Alumno</button>
+
+<button>Bloquear Horario</button>
+
+<button>Enviar Recordatorios</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<script>
+
+const botones=document.querySelectorAll("button");
+
+botones.forEach(b=>{
+
+b.addEventListener("click",()=>{
+
+b.innerHTML="✔ Acción realizada";
+
+setTimeout(()=>{
+
+location.reload();
+
+},1200);
+
+});
+
+});
+
+</script>
+</body>
+</html><!-- ===========================
+PANEL DEL ALUMNO
+=========================== -->
+
+<style>
+
+#alumno{
+
+padding:60px 40px;
+background:#0d1117;
+display:block;
+
+}
+
+.dashboard{
+
+display:flex;
+gap:25px;
+
+}
+
+.sidebar{
+
+width:250px;
+background:#161b22;
+padding:25px;
+border-radius:20px;
+height:650px;
+
+}
+
+.sidebar h2{
+
+text-align:center;
+color:#58a6ff;
+margin-bottom:30px;
+
+}
+
+.sidebar ul{
+
+list-style:none;
+
+}
+
+.sidebar li{
+
+margin:18px 0;
+
+}
+
+.sidebar a{
+
+text-decoration:none;
+color:white;
+display:block;
+padding:12px;
+border-radius:10px;
+transition:.3s;
+
+}
+
+.sidebar a:hover{
+
+background:#2563eb;
+
+}
+
+.main{
+
+flex:1;
+
+}
+
+.welcome{
+
+background:#161b22;
+padding:25px;
+border-radius:20px;
+margin-bottom:25px;
+
+}
+
+.welcome h1{
+
+color:#58a6ff;
+
+}
+
+.cards{
+
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+margin-bottom:25px;
+
+}
+
+.info{
+
+background:#161b22;
+padding:25px;
+border-radius:18px;
+text-align:center;
+transition:.3s;
+
+}
+
+.info:hover{
+
+transform:translateY(-5px);
+
+}
+
+.info h2{
+
+font-size:40px;
+margin-bottom:10px;
+color:#58a6ff;
+
+}
+
+.info p{
+
+font-size:17px;
+
+}
+
+.table{
+
+background:#161b22;
+padding:20px;
+border-radius:20px;
+
+}
+
+table{
+
+width:100%;
+border-collapse:collapse;
+
+}
+
+th{
+
+background:#2563eb;
+padding:15px;
+
+}
+
+td{
+
+padding:15px;
+border-bottom:1px solid #333;
+text-align:center;
+
+}
+
+.estado{
+
+color:#3fb950;
+font-weight:bold;
+
+}
+
+</style>
+
+<section id="alumno">
+
+<div class="dashboard">
+
+<div class="sidebar">
+
+<h2>Alumno</h2>
+
+<ul>
+
+<li><a href="#alumno">🏠 Inicio</a></li>
+
+<li><a href="#agenda">📅 Agendar Cita</a></li>
+
+<li><a href="#">📋 Mis Citas</a></li>
+
+<li><a href="#">👤 Perfil</a></li>
+
+<li><a href="#">⚙ Configuración</a></li>
+
+<li><a href="#login">🚪 Cerrar Sesión</a></li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<div class="welcome">
+
+<h1>¡Bienvenido Carlos!</h1>
+
+<p>
+
+Desde este panel puedes consultar tus próximas citas,
+agendar nuevas sesiones y revisar tu historial.
+
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="info">
+
+<h2>3</h2>
+
+<p>Citas Programadas</p>
+
+</div>
+
+<div class="info">
+
+<h2>1</h2>
+
+<p>Próxima Cita</p>
+
+</div>
+
+<div class="info">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+<h2>3</h2>
+
+<p>Citas Programadas</p>
+
+</div>
+
+</div>
+
+<div class="table">
+
+<h2 style="margin-bottom:20px;color:#58a6ff;">
+Próximas Citas
+</h2>
+
+<table>
+
+<tr>
+
+<th>Fecha</th>
+
+<th>Hora</th>
+
+<th>Orientador</th>
+
+<th>Estado</th>
+
+</tr>
+
+<tr>
+
+<td>15 Julio</td>
+
+<td>10:00 AM</td>
+
+<td>Dr. Juan Pérez</td>
+
+<td class="estado">Confirmada</td>
+
+</tr>
+
+<tr>
+
+<td>22 Julio</td>
+
+<td>09:30 AM</td>
+
+<td>Dra. María López</td>
+
+<td class="estado">Pendiente</td>
+
+</tr>
+
+<tr>
+
+<td>30 Julio</td>
+
+<td>12:00 PM</td>
+
+<td>Dr. Carlos Ruiz</td>
+
+<td class="estado">Confirmada</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</section><!--====================================
+      AGENDAR CITA
+=====================================-->
+
+<style>
+/*==============================
+    ANIMACIONES
+==============================*/
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+section{
+
+animation:aparecer .8s ease;
+
+}
+
+@keyframes aparecer{
+
+from{
+
+opacity:0;
+transform:translateY(35px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+.card,
+.info,
+.confirm-card,
+.calendario,
+.formulario,
+.table{
+
+transition:.35s;
+
+}
+
+.card:hover,
+.info:hover,
+.confirm-card:hover,
+.calendario:hover,
+.formulario:hover,
+.table:hover{
+
+transform:translateY(-6px);
+box-shadow:0 20px 35px rgba(0,0,0,.35);
+
+}
+
+button{
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+}
+
+button:active{
+
+transform:scale(.95);
+
+}
+
+input:focus,
+select:focus{
+
+outline:none;
+box-shadow:0 0 12px #2563eb;
+
+}
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#2563eb;
+border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#161b22;
+
+}
+
+/*==============================
+MENU LATERAL FIJO
+==============================*/
+
+.menu-fijo{
+
+position:fixed;
+
+left:20px;
+
+top:50%;
+
+transform:translateY(-50%);
+
+background:#161b22;
+
+padding:18px;
+
+border-radius:18px;
+
+box-shadow:0 0 20px rgba(0,0,0,.45);
+
+z-index:999;
+
+}
+
+.menu-fijo a{
+
+display:block;
+
+color:white;
+
+text-decoration:none;
+
+padding:14px;
+
+font-size:22px;
+
+margin:6px 0;
+
+border-radius:12px;
+
+transition:.3s;
+
+text-align:center;
+
+}
+
+.menu-fijo a:hover{
+
+background:#2563eb;
+
+transform:scale(1.12);
+
+}
+
+/*==============================
+TARJETAS
+==============================*/
+
+.info{
+
+cursor:pointer;
+
+}
+
+.info i{
+
+font-size:45px;
+
+margin-bottom:15px;
+
+color:#58a6ff;
+
+}
+
+/*==============================
+TITULOS
+==============================*/
+
+h1,h2{
+
+letter-spacing:1px;
+
+}
+
+/*==============================
+EFECTO SOBRE TABLAS
+==============================*/
+
+tbody tr:hover{
+
+background:#20262f;
+
+}
+
+/*==============================
+BADGES
+==============================*/
+
+.badge{
+
+background:#22c55e;
+
+padding:6px 14px;
+
+border-radius:25px;
+
+font-size:14px;
+
+font-weight:bold;
+
+color:white;
+
+}
+#agenda{
+
+padding:60px;
+background:#0d1117;
+display:block;
+
+}
+
+.agenda-container{
+
+max-width:1200px;
+margin:auto;
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:30px;
+
+}
+
+.calendario{
+
+background:#161b22;
+padding:30px;
+border-radius:20px;
+
+}
+
+.calendario h2{
+
+color:#58a6ff;
+margin-bottom:25px;
+
+}
+
+.mes{
+
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:12px;
+margin-top:20px;
+
+}
+
+.dia{
+
+background:#21262d;
+padding:18px;
+text-align:center;
+border-radius:12px;
+transition:.3s;
+cursor:pointer;
+
+}
+
+.dia:hover{
+
+background:#2563eb;
+transform:scale(1.05);
+
+}
+
+.dia.disponible{
+
+border:2px solid #3fb950;
+
+}
+
+.dia.ocupado{
+
+opacity:.4;
+
+}
+
+.formulario{
+
+background:#161b22;
+padding:30px;
+border-radius:20px;
+
+}
+
+.formulario h2{
+
+color:#58a6ff;
+margin-bottom:20px;
+
+}
+
+.formulario label{
+
+display:block;
+margin-top:15px;
+margin-bottom:8px;
+
+}
+
+.formulario select{
+
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+background:#21262d;
+color:white;
+
+}
+
+.formulario button{
+
+margin-top:25px;
+
+}
+
+.horarios{
+
+margin-top:20px;
+
+}
+
+.hora{
+
+background:#21262d;
+padding:12px;
+margin:8px 0;
+border-radius:10px;
+transition:.3s;
+cursor:pointer;
+
+}
+
+.hora:hover{
+
+background:#2563eb;
+
+}
+
+</style>
+
+<section id="agenda">
+
+<div class="agenda-container">
+
+<div class="calendario">
+
+<h2>Selecciona una Fecha</h2>
+
+<div class="mes">
+
+<div class="dia">1</div>
+<div class="dia">2</div>
+<div class="dia disponible">3</div>
+<div class="dia disponible">4</div>
+<div class="dia">5</div>
+<div class="dia ocupado">6</div>
+<div class="dia">7</div>
+
+<div class="dia disponible">8</div>
+<div class="dia">9</div>
+<div class="dia disponible">10</div>
+<div class="dia disponible">11</div>
+<div class="dia">12</div>
+<div class="dia ocupado">13</div>
+<div class="dia">14</div>
+
+<div class="dia disponible">15</div>
+<div class="dia">16</div>
+<div class="dia disponible">17</div>
+<div class="dia disponible">18</div>
+<div class="dia">19</div>
+<div class="dia">20</div>
+<div class="dia disponible">21</div>
+
+<div class="dia">22</div>
+<div class="dia disponible">23</div>
+<div class="dia">24</div>
+<div class="dia disponible">25</div>
+<div class="dia">26</div>
+<div class="dia disponible">27</div>
+<div class="dia">28</div>
+
+<div class="dia disponible">29</div>
+<div class="dia">30</div>
+
+</div>
+
+</div>
+
+<div class="formulario">
+
+<h2>Reservar Cita</h2>
+
+<label>Orientador</label>
+
+<select>
+
+<option>Seleccionar</option>
+<option>Dr. Juan Pérez</option>
+<option>Dra. María López</option>
+<option>Dr. Carlos Ruiz</option>
+
+</select>
+
+<label>Hora Disponible</label>
+
+<div class="horarios">
+
+<div class="hora">09:00 AM</div>
+
+<div class="hora">10:00 AM</div>
+
+<div class="hora">11:00 AM</div>
+
+<div class="hora">12:00 PM</div>
+
+<div class="hora">01:00 PM</div>
+
+<div class="hora">03:00 PM</div>
+
+</div>
+
+<button>
+
+Confirmar Reserva
+
+</button>
+
+</div>
+
+</div>
+
+</section>
